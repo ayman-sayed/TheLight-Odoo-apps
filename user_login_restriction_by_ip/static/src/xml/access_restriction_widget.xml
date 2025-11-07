@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="user_login_restriction_by_ip.UserLoginRestrictionWidget" owl="1">
+        <!-- Invisible widget that checks IP restrictions -->
+        <div class="o_user_login_restriction_widget" style="display: none;">
+            <!-- This widget runs in the background to check IP restrictions -->
+        </div>
+    </t>
+</templates>

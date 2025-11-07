@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+##############################################################################
+#
+#    The Light EG - Odoo Solutions
+#    Copyright (C) 2025 The Light EG (<https://thelight.odoo.com>)
+#
+#    This program is free software: you can redistribute it and/or modify
+#    it under the terms of the GNU Affero General Public License as
+#    published by the Free Software Foundation, either version 3 of the
+#    License, or (at your option) any later version.
+#
+##############################################################################
+-->
+<odoo>
+    <data>
+        <!-- Extend Users Form View to Add Allowed IPs Tab -->
+        <record id="view_users_form_ip_restriction" model="ir.ui.view">
+            <field name="name">res.users.form.ip.restriction</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='preferences']" position="after">
+                    <page string="🔒 Allowed IP Addresses" name="allowed_ips">
+                        <group>
+                            <group string="IP Access Restriction">
+                                <p class="text-muted">
+                                    Specify IP addresses from which this user is allowed to login.
+                                    Leave empty to allow login from any IP address.
+                                </p>
+                                <field name="allowed_ips" nolabel="1">
+                                    <list string="Allowed IP Addresses" editable="bottom">
+                                        <field name="ip_address"
+                                               placeholder="e.g., 192.168.1.100"
+                                               required="1"/>
+                                    </list>
+                                </field>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Help &amp; Information">
+                                <div class="alert alert-info" role="alert">
+                                    <h5>ℹ️ How to use:</h5>
+                                    <ul>
+                                        <li>Add one or more IP addresses to restrict user login</li>
+                                        <li>Format: XXX.XXX.XXX.XXX (e.g., 192.168.1.100)</li>
+                                        <li>Each number must be between 0-255</li>
+                                        <li>If no IPs are added, user can login from anywhere</li>
+                                    </ul>
+                                </div>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- list View for Allowed IPs -->
+        <record id="view_allowed_ips_list" model="ir.ui.view">
+            <field name="name">allowed.ips.list</field>
+            <field name="model">allowed.ips</field>
+            <field name="arch" type="xml">
+                <list string="Allowed IP Addresses">
+                    <field name="users_ip"/>
+                    <field name="ip_address"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View for Allowed IPs -->
+        <record id="view_allowed_ips_form" model="ir.ui.view">
+            <field name="name">allowed.ips.form</field>
+            <field name="model">allowed.ips</field>
+            <field name="arch" type="xml">
+                <form string="Allowed IP Address">
+                    <sheet>
+                        <group>
+                            <field name="users_ip"/>
+                            <field name="ip_address" placeholder="e.g., 192.168.1.100"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>
